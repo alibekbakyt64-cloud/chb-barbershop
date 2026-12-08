@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Барбершоп «ЧБ» — Алматы</title>
+<meta name="claude:search" content="Одностраничный сайт сети мужских барбершопов «ЧБ» в Алматы: прайс-лист с вкладками, пять филиалов, онлайн-запись, блок обучения барберов. Строгий чёрно-белый стиль, переключатель RU/KZ. Похож на лендинг барбершопа или салона.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--card:#141414;--line:#2a2a2a;--fg:#fff;--mut:#A0A0A0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0A0A;--card:#141414;--line:#2a2a2a;--fg:#fff;--mut:#A0A0A0}}
+:root[data-theme="dark"]{--bg:#0A0A0A;--card:#141414;--line:#2a2a2a;--fg:#fff;--mut:#A0A0A0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 Inter,Arial,sans-serif}
+h1,h2,h3,.btn,nav a{font-family:Oswald,Impact,Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Oswald,Arial,sans-serif;letter-spacing:.15em}
+nav{display:flex;gap:22px}nav a{font-size:13px;color:var(--mut);transition:.2s}nav a:hover{color:var(--fg)}
+@media(max-width:720px){nav{display:none}}
+.lang button{background:none;border:1px solid var(--line);color:var(--mut);padding:6px 10px;cursor:pointer;font:600 12px Inter,sans-serif}
+.lang button.on{background:var(--fg);color:var(--bg)}
+.hero{padding:80px 0 64px;text-align:center;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(40px,9vw,84px);margin:0 0 16px;line-height:1.05}
+.hero p{color:var(--mut);max-width:560px;margin:0 auto 32px}
+.btn{display:inline-block;background:var(--fg);color:var(--bg);border:1px solid var(--fg);padding:16px 34px;font-size:15px;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--bg);color:var(--fg)}
+.btn.ghost{background:none;color:var(--fg)}.btn.ghost:hover{background:var(--fg);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:36px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);padding:8px 14px;font-size:13px;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--mut)}.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,5vw,44px);margin:0 0 32px;text-align:center}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:24px}
+.tabs .chip{white-space:nowrap;font-family:Oswald,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.list{background:var(--card);border:1px solid var(--line);padding:8px 24px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row b{font-weight:600;white-space:nowrap}
+.acad{background:var(--card);border:1px solid var(--fg);padding:40px 24px;text-align:center}
+.acad p{color:var(--mut);max-width:560px;margin:0 auto 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);padding:24px;transition:.2s}
+.card:hover{border-color:var(--fg);transform:translateY(-3px)}
+.card.on{border-color:var(--fg)}
+.card h3{margin:0 0 16px;font-size:18px}
+.card .btn{display:block;text-align:center;padding:12px;font-size:13px;margin-top:8px}
+footer{padding:48px 0 64px;text-align:center;color:var(--mut)}
+footer a{color:var(--fg)}footer p{margin:6px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
+.modal.open{display:flex}
+.modal div{background:var(--card);border:1px solid var(--fg);padding:32px;max-width:420px;text-align:center}
+.modal .btn{margin:6px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="20" cy="20" r="18"/><path d="M12 22c0 6 4 9 8 9s8-3 8-9M12 22c3 2 5 1 8 1s5 1 8-1"/><path d="M10 9l8 8M18 9l-8 8" stroke-linecap="round"/></svg><span>ЧБ</span></a>
+<nav><a href="#price" data-t="n1">Прайс</a><a href="#academy" data-t="n2">Обучение</a><a href="#branches" data-t="n3">Филиалы</a><a href="#contacts" data-t="n4">Контакты</a></nav>
+<div class="lang"><button id="ru" class="on">RU</button><button id="kz">KZ</button></div>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<h1>Барбершоп «ЧБ»</h1>
+<p data-t="sub">Мужские стрижки • Королевское бритьё • Мужской маникюр • Обучение барберов в Алматы</p>
+<a class="btn book" href="https://n835703.alteg.io/" target="_blank" rel="noopener" data-t="book">Онлайн-запись</a>
+<div class="chips" id="chips"></div>
+</div></div>
+
+<section id="price"><div class="wrap">
+<h2>PRICE LIST</h2>
+<div class="tabs" id="tabs"></div>
+<div class="list" id="list"></div>
+</div></section>
+
+<section id="academy"><div class="wrap">
+<div class="acad">
+<h2 style="margin-bottom:16px" data-t="ah">Обучение барберов</h2>
+<p data-t="ap">Академия «ЧБ»: курс с нуля и повышение квалификации. Практика на живых моделях, работа с мастерами сети.</p>
+<button class="btn" id="learn" data-t="learn">Узнать программу и записаться</button>
+</div>
+</div></section>
+
+<section id="branches"><div class="wrap">
+<h2 data-t="n3">Филиалы</h2>
+<div class="grid" id="grid"></div>
+</div></section>
+</main>
+
+<footer id="contacts"><div class="wrap">
+<h2 data-t="n4">Контакты</h2>
+<p><a href="tel:+77077878915">+7 707 787 8915</a></p>
+<p><a href="mailto:artialeshenko75@gmail.com">artialeshenko75@gmail.com</a></p>
+<p><a href="https://instagram.com/chb_barbershop" target="_blank" rel="noopener">Instagram: @chb_barbershop</a></p>
+<p style="margin-top:24px"><a class="btn book" href="https://n835703.alteg.io/" target="_blank" rel="noopener" data-t="book">Онлайн-запись</a></p>
+</div></footer>
+
+<div class="modal" id="modal"><div>
+<h3 data-t="ah">Обучение барберов</h3>
+<p style="color:var(--mut)" data-t="mp">Напишите нам или позвоните, расскажем программу и ближайший набор.</p>
+<a class="btn" href="https://wa.me/77077878915" target="_blank" rel="noopener">WhatsApp</a>
+<a class="btn ghost" href="tel:+77077878915" data-t="call">Позвонить</a>
+<p><button class="chip" id="close" data-t="close">Закрыть</button></p>
+</div></div>
+
+<script>
+var T={ru:{n1:"Прайс",n2:"Обучение",n3:"Филиалы",n4:"Контакты",sub:"Мужские стрижки • Королевское бритьё • Мужской маникюр • Обучение барберов в Алматы",book:"Онлайн-запись",ah:"Обучение барберов",ap:"Академия «ЧБ»: курс с нуля и повышение квалификации. Практика на живых моделях, работа с мастерами сети.",learn:"Узнать программу и записаться",mp:"Напишите нам или позвоните, расскажем программу и ближайший набор.",call:"Позвонить",close:"Закрыть",bk:"Записаться в этот филиал",map:"Открыть в 2ГИС",from:"от ",ask:"по запросу"},
+kz:{n1:"Баға",n2:"Оқыту",n3:"Филиалдар",n4:"Байланыс",sub:"Ерлер шаш қиюы • Корольдік қырыну • Ерлер маникюрі • Алматыда барберлерді оқыту",book:"Онлайн-жазылу",ah:"Барберлерді оқыту",ap:"«ЧБ» академиясы: нөлден бастап курс және біліктілікті арттыру. Тірі модельдермен практика, желі шеберлерімен жұмыс.",learn:"Бағдарламаны білу және жазылу",mp:"Бізге жазыңыз немесе қоңырау шалыңыз, бағдарлама мен жақын жинақты айтамыз.",call:"Қоңырау шалу",close:"Жабу",bk:"Осы филиалға жазылу",map:"2ГИС-те ашу",from:"бастап ",ask:"сұраныс бойынша"}};
+var C=[
+{r:"Барбер",k:"Барбер",i:[["Мужская стрижка","Ерлер шаш қиюы",9000],["Детская стрижка до 12 лет","12 жасқа дейінгі балалар шаш қиюы",6500],["Под машинку","Машинкамен",5000],["Бритьё головы","Бас қыру",6000],["Окантовка","Контур түзету",4000],["Укладка","Шаш үлгілеу",3000],["Hair tattoo","Hair tattoo","f4500"],["Коррекция бровей","Қас түзету",4000]]},
+{r:"Ведущий барбер",k:"Аға-барбер",i:[["Мужская стрижка","Ерлер шаш қиюы",10000],["Стрижка + борода","Шаш қиюы + сақал",14500],["Стрижка + королевское бритьё","Шаш қиюы + корольдік қырыну",15500],["Отец и сын до 12 лет","Әке мен ұл (12 жасқа дейін)",14500],["Детская стрижка","Балалар шаш қиюы",7000]]},
+{r:"Борода",k:"Сақал күтімі",i:[["Коррекция бороды и усов","Сақал мен мұрт түзету",7000],["Королевское бритьё","Корольдік қырыну",7000]]},
+{r:"Комплексы",k:"Кешенді қызметтер",i:[["Стрижка + борода","Шаш қиюы + сақал",13500],["Стрижка + королевское бритьё","Шаш қиюы + корольдік қырыну",15500],["Отец и сын до 12 лет","Әке мен ұл (12 жасқа дейін)",13000]]},
+{r:"Уход за лицом",k:"Бет күтімі",i:[["Скраб + глиняная маска","Скраб + сазды маска",4000],["Скраб + Black Mask","Скраб + Black Mask",4000],["Массаж головы","Бас массажы",3000],["Массаж лица","Бет массажы",3000],["Патчи для век","Қабаққа арналған патчтар",2000],["Удаление волос воском","Балауызбен түк алу",2000],["Экспресс-уход Christina","Christina экспресс-күтім",7000],["Christina — глубокое очищение","Christina — терең тазалау",13000],["Christina «Дыши, сияй»","Christina «Дыши, сияй»",11000],["Тканевая увлажняющая маска","Дымқылдандыратын мата маска",3000],["Химическая завивка","Химиялық бұйралау","f25000"]]},
+{r:"Окрашивание и доп. услуги",k:"Бояу",i:[["Камуфляж головы","Бас камуфляжы",7000],["Камуфляж бороды","Сақал камуфляжы",6000],["Мужской маникюр","Ерлер маникюрі","ask"]]}];
+var B=["ул. Ауэзова, 129","ул. Каирбекова, 35а","ул. Толе би, 164","ул. Тимирязева, 40","пр. Назарбаева, 246а"];
+var lang="ru",tab=0,br=-1;
+function fmt(p,t){if(p==="ask")return t.ask;var f=typeof p==="string";var n=f?+p.slice(1):p;return(f?t.from:"")+n.toLocaleString("ru-RU").replace(/,/g," ")+" ₸"}
+function render(){var t=T[lang];document.documentElement.lang=lang==="kz"?"kk":"ru";
+document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t[e.dataset.t]});
+document.getElementById("ru").className=lang==="ru"?"on":"";document.getElementById("kz").className=lang==="kz"?"on":"";
+document.getElementById("tabs").innerHTML=C.map(function(c,i){return'<button class="chip'+(i===tab?" on":"")+'" data-i="'+i+'">'+c[lang==="ru"?"r":"k"]+"</button>"}).join("");
+document.getElementById("list").innerHTML=C[tab].i.map(function(x){return'<div class="row"><span>'+x[lang==="ru"?0:1]+"</span><b>"+fmt(x[2],t)+"</b></div>"}).join("");
+document.getElementById("chips").innerHTML=B.map(function(b,i){return'<button class="chip'+(i===br?" on":"")+'" data-b="'+i+'">'+b+"</button>"}).join("");
+document.getElementById("grid").innerHTML=B.map(function(b,i){return'<div class="card'+(i===br?" on":"")+'" id="b'+i+'"><h3>'+b+'</h3><a class="btn" href="https://n835703.alteg.io/" target="_blank" rel="noopener">'+t.bk+'</a><a class="btn ghost" href="https://2gis.kz/almaty/search/'+encodeURIComponent("барбершоп ЧБ "+b)+'" target="_blank" rel="noopener">'+t.map+"</a></div>"}).join("")}
+document.addEventListener("click",function(e){var el=e.target.closest("[data-i],[data-b]");if(!el)return;
+if(el.dataset.i!==undefined)tab=+el.dataset.i;else br=br===+el.dataset.b?-1:+el.dataset.b;render()});
+document.getElementById("ru").onclick=function(){lang="ru";render()};
+document.getElementById("kz").onclick=function(){lang="kz";render()};
+document.getElementById("learn").onclick=function(){document.getElementById("modal").classList.add("open")};
+document.getElementById("close").onclick=function(){document.getElementById("modal").classList.remove("open")};
+document.getElementById("modal").onclick=function(e){if(e.target===this)this.classList.remove("open")};
+render();
+</script>
+</body>
+</html>
